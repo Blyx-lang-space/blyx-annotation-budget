@@ -1,10 +1,12 @@
 # Annotation Budget
 
-![Package logo](https://github.com/Rahulchaube1/blyx-annotation-budget/raw/v0.1.1/editor/icon.png)
+![Amazonian umbrellabird male](https://github.com/Rahulchaube1/blyx-annotation-budget/raw/v0.1.2/editor/icon.png)
 
 Reserve a bounded labeling budget, route affordable tasks and close the campaign when funds run out.
 
-Machine learning and evaluation · framework · 0.1.1
+Machine learning and evaluation · framework · 0.1.2
+
+Framework bird: Amazonian umbrellabird male.
 
 ## Drive the workflow
 
@@ -38,11 +40,11 @@ Run `blyxc native-run main.blyx` to reproduce `expected.txt`. Run `blyxc native-
 ## Try the published project
 
 ```sh
-nest demo annotation_budget@0.1.1
+nest demo annotation_budget@0.1.2
 blyxc native-run annotation_budget-demo/main.blyx
 ```
 
-Install with `nest add annotation_budget@0.1.1` and import `vendor::annotation_budget::annotation_budget`.
+Install with `nest add annotation_budget@0.1.2` and import `vendor::annotation_budget::annotation_budget`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
 

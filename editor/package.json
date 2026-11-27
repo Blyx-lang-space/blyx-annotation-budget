@@ -2,7 +2,7 @@
   "name": "blyx-annotation-budget",
   "displayName": "Annotation Budget for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Reserve a bounded labeling budget, route affordable tasks and close the campaign when funds run out.",
   "license": "MIT",
   "engines": {
