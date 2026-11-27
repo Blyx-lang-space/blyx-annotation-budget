@@ -1,0 +1,27 @@
+{
+  "annotation_budget_start": {
+    "prefix": "annotation_budget_start",
+    "body": "annotation_budget_start()",
+    "description": "Annotation Budget \u00b7 Reserve a bounded labeling budget, route affordable tasks and close the campaign when funds run out."
+  },
+  "annotation_budget_step": {
+    "prefix": "annotation_budget_step",
+    "body": "annotation_budget_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Annotation Budget \u00b7 Reserve a bounded labeling budget, route affordable tasks and close the campaign when funds run out."
+  },
+  "annotation_budget_command": {
+    "prefix": "annotation_budget_command",
+    "body": "annotation_budget_command(${1:snapshot})",
+    "description": "Annotation Budget \u00b7 Reserve a bounded labeling budget, route affordable tasks and close the campaign when funds run out."
+  },
+  "annotation_budget_replay": {
+    "prefix": "annotation_budget_replay",
+    "body": "annotation_budget_replay(${1:events}, ${2:values})",
+    "description": "Annotation Budget \u00b7 Reserve a bounded labeling budget, route affordable tasks and close the campaign when funds run out."
+  },
+  "Import annotation_budget": {
+    "prefix": "use_annotation_budget",
+    "body": "use vendor::annotation_budget::annotation_budget;",
+    "description": "Import the installed Annotation Budget module"
+  }
+}

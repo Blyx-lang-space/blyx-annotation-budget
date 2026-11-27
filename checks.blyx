@@ -1,0 +1,41 @@
+use std::cli;
+use vendor::annotation_budget::annotation_budget;
+
+fn main() {
+    let mut state = annotation_budget_start();
+    state = annotation_budget_step(state, "fund", 10.0);
+    println!(annotation_budget_command(state));
+    state = annotation_budget_step(state, "quote", 12.0);
+    println!(annotation_budget_command(state));
+    state = annotation_budget_step(state, "quote", 4.0);
+    println!(annotation_budget_command(state));
+    state = annotation_budget_step(state, "quote", 6.0);
+    println!(annotation_budget_command(state));
+    state = annotation_budget_step(state, "extend", 3.0);
+    println!(annotation_budget_command(state));
+    state = annotation_budget_step(state, "close", 0.0);
+    println!(annotation_budget_command(state));
+    println!(len(annotation_budget_step([], "bad", 0.0)));
+    println!(annotation_budget_command(annotation_budget_step(annotation_budget_start(), "unrecognized", 0.0)));
+    println!(len(annotation_budget_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "fund");
+    events = args_push(events, "quote");
+    events = args_push(events, "quote");
+    events = args_push(events, "quote");
+    events = args_push(events, "extend");
+    events = args_push(events, "close");
+    println!(annotation_budget_command(annotation_budget_replay(events, [10, 12, 4, 6, 3, 0])));
+    let branch_0 = annotation_budget_step([0, 0, 0], "fund", 1.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && annotation_budget_command(branch_0) == "set_budget");
+    let branch_1 = annotation_budget_step([1, 0, 0], "quote", 1.0);
+    println!(at(branch_1, 0) == 1.0 && at(branch_1, 1) == 0.0 && annotation_budget_command(branch_1) == "defer_task");
+    let branch_2 = annotation_budget_step([1, 2, 0], "quote", 1.0);
+    println!(at(branch_2, 0) == 1.0 && at(branch_2, 1) == 1.0 && annotation_budget_command(branch_2) == "assign_task");
+    let branch_3 = annotation_budget_step([1, 0, 0], "quote", 0.0);
+    println!(at(branch_3, 0) == 2.0 && at(branch_3, 1) == 0.0 && annotation_budget_command(branch_3) == "assign_last");
+    let branch_4 = annotation_budget_step([2, 0, 0], "extend", 1.0);
+    println!(at(branch_4, 0) == 1.0 && at(branch_4, 1) == 1.0 && annotation_budget_command(branch_4) == "set_budget");
+    let branch_5 = annotation_budget_step([1, 0, 0], "close", 0.0);
+    println!(at(branch_5, 0) == 3.0 && at(branch_5, 1) == 0.0 && annotation_budget_command(branch_5) == "return_unused");
+}
